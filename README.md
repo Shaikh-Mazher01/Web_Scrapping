@@ -1,18 +1,20 @@
-# Web_Scrapping
+# Job Portal Web Scrapping
 
-## 📌 Project Overview
-A dynamic labor market analytics tool that scrapes data science and analytics job descriptions across online platforms. By cross-referencing requested technical skill sets with offered salary tiers, this tool provides clear, data-driven career market intelligence.
+## Overview
+A small scraper that pulls open data-related job postings from AngelList's Lever-hosted listings page and parses each one into structured fields.
+ 
+## What it does
+- Scrapes job category, title, location, work type, and commitment/shift from AngelList's job board using BeautifulSoup
+- Structures the results into a Pandas DataFrame
+- Filters and charts postings by salary range and by remote/on-site type
 
-## 🛠️ Tech Stack & Core Skills
-* **Language:** Python
-* **Libraries:** `BeautifulSoup`, `requests`, `pandas`, `numpy`, `re`
-* **Core Competencies:** Web Scraping, Automated Data Extraction, Text Feature Parsing, Labor Market Analytics
+## What it's built on right now — and its main limitation 
+AngelList doesn't publish salary figures on this listings page, so the current notebook fills the `Job Salary` column with **randomly generated placeholder values** (`random.randint(30000, 400000)`) rather than real compensation data. That's flagged directly in the code with a comment explaining why. It means the salary-vs-skill charts in this version are a working demo of the pipeline and chart logic, not a real compensation analysis — I'm not treating the "premium skill" conclusions as valid until that's fixed.
+ 
+## Next steps to make this a real compensation analysis
+- Swap in a source that actually publishes salary ranges (e.g., listings that include pay bands, or a source like Levels.fyi / Glassdoor where permitted) instead of AngelList's Lever page
+- Scrape more than one job board so the sample isn't limited to a single company's listings
+- Use regex/NLP on the job description text to extract requested skills (Python, SQL, AWS, Tableau, etc.) and only then correlate skill mentions with real salary data
 
-## 🏗️ System Workflow
-1. **Targeted Extraction:** Automated scrapers loop through targeted job boards to extract job titles, company names, location data, salary ranges, and raw descriptions.
-2. **Text Feature Processing:** Custom Regex rules parse dense paragraphs of text to search for specific keyword tokens (e.g., *Python, SQL, AWS, Tableau, Power BI*).
-3. **Normalization:** Standardizes highly fragmented compensation data (converting hourly, monthly, or text-based salary statements into uniform annual brackets).
-
-## 📊 Key Analytical Deliverables
-* **The Skill Demand Curve:** Visualizations mapping which software skills appear most frequently in senior vs. junior roles.
-* **Premium Skill Drivers:** Identifying which combination of tech stacks correlates with the highest salary tiers.
+## Tools
+Python, BeautifulSoup, requests, Pandas, Matplotlib.
